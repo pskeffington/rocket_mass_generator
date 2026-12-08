@@ -69,7 +69,7 @@ def water_heat(tw, f, draw_kg_s, c):
     return min(eps*small*(tw-c.inlet),b*max(0.,49-c.inlet))
 
 
-def simulate(c, dt=120):
+def simulate(c, dt=120, assist=None, trace=False):
     cap=t.CAP.copy(); cap[1]=c.masonry_capacity*3.6e6
     cap[2]=(c.emitter_capacity+c.buffer_capacity)*3.6e6
     hours=np.arange(round(t.DAY/dt))*dt/3600
@@ -83,7 +83,8 @@ def simulate(c, dt=120):
         start=x.copy(); rows=[]
         for k in range(len(hours)):
             tb,tm,tw,bas,up=x; useful=t.EFF*fuel[k]
-            qh,qc,p,f,ts,th=collector(tb,tw,c); net=.9*p
+            state, pump = (collector(tb,tw,c),0.) if assist is None else assist(tb,tw,c,fuel[k],draw[k])
+            qh,qc,p,f,ts,th=state; net=.9*p
             rad=coeff*np.sign(tw-up)*abs(tw-up)**exponent if c.modules else 0.
             qd=water_heat(tw,f,draw[k],c)
             qb=t.GB*(tb-bas);qm=c.masonry_g*(tm-bas);jacket=10*c.buffer_capacity*(tw-bas)
@@ -93,7 +94,7 @@ def simulate(c, dt=120):
             xn=x+dt*rates/cap
             res=np.dot(cap,xn-x)/dt-(useful+backup.sum()-ob-ou-net-qd)
             maxres=max(maxres,abs(res));assert np.all(np.isfinite(xn))
-            rows.append((net,rad,qd,backup.sum(),bas,up,ts,qh,f,ob+ou));x=xn
+            rows.append((net,rad,qd,backup.sum(),bas,up,ts,qh,f,ob+ou,pump));x=xn
         drift=float(max(abs(x-start)))
         if day>=19 and drift<.0001: break
     assert drift<.02 and maxres<1e-5
@@ -101,7 +102,8 @@ def simulate(c, dt=120):
     fk=fuel.sum()*dt/3.6e6; gal=draw.sum()*dt/3.785411784
     assert abs(fk/t.FUEL_DAY-1)<.001 and abs(gal-40*c.draw_gpm)<1e-6
     assert 0<=energy[2]<=draw.sum()*dt*t.CP*max(0.,49-c.inlet)/3.6e6+1e-9
-    return dict(**asdict(c),dt=dt,fuel_kWh=fk,draw_gal=gal,dc_Wh=energy[0]*1000,rad_kWh=energy[1],dhw_kWh=energy[2],backup_kWh=energy[3],mean_basement_C=a[:,4].mean(),peak_basement_C=a[:,4].max(),overheat_degree_h=np.maximum(a[:,4]-24,0).sum()*dt/3600,peak_supply_C=a[:,6].max(),peak_input_W=a[:,7].max(),mean_flow_L_min=a[:,8].mean(),peak_flow_L_min=a[:,8].max(),envelope_kWh=energy[9],cycle_drift_K=drift,energy_residual_W=maxres,screen_pass=bool(a[:,6].max()<=80 and a[:,7].max()<=1000))
+    metrics=dict(**asdict(c),dt=dt,fuel_kWh=fk,draw_gal=gal,dc_Wh=energy[0]*1000,rad_kWh=energy[1],dhw_kWh=energy[2],backup_kWh=energy[3],mean_basement_C=a[:,4].mean(),peak_basement_C=a[:,4].max(),overheat_degree_h=np.maximum(a[:,4]-24,0).sum()*dt/3600,peak_supply_C=a[:,6].max(),peak_input_W=a[:,7].max(),mean_flow_L_min=a[:,8].mean(),peak_flow_L_min=a[:,8].max(),envelope_kWh=energy[9],cycle_drift_K=drift,energy_residual_W=maxres,screen_pass=bool(a[:,6].max()<=80 and a[:,7].max()<=1000))
+    return (metrics,a[:,[0,10]]) if trace else metrics
 
 
 def job(c):
