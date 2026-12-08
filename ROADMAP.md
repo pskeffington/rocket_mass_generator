@@ -12,7 +12,7 @@ Canonical branch: main. Prior L06 optimizer commit a436ad7330ab1799d291ce8be7935
 |---|---|---|---|---|
 | M01 / L01–L04 | Source-linked physical equations | Research lead | Primary literature | REVIEW |
 | M02 / L05–L06 | Reproducible steady and daily transient baselines | Numerical modeling lead | M01 working equations | ACCEPTED (numerical baseline only) |
-| M03 / L07–L10 | Equal-fuel transient optimization and heat distribution | Thermal modeling lead | L06-R acceptance | NOT STARTED |
+| M03 / L07–L10 | Equal-fuel transient optimization and heat distribution | Thermal modeling lead | L06-R acceptance | IN PROGRESS |
 | M04 / L11–L12 | Weather-resolved robust seasonal optimization | Modeling lead | M03 | NOT STARTED |
 | M05 / L13–L15 | Material, collector and radiator calibration with independent validation | Experimental research lead | Model interface freeze; safe test authorization | NOT STARTED |
 | M06 / L16 | Research release and independent engineering decision | Project owner | M04, M05, safety review | NOT STARTED |
@@ -21,15 +21,15 @@ Roles are responsibilities, not claims of assigned personnel or independent agen
 
 ## Baseline and active pass
 
-L06 grid: 36 cases, 36 archived screening passes; 0 C outdoor, 97.69036 kWh/day wood input, 120 s step. At assumed source resistance 0.06 K/W and four radiators, eight modules maximize archived DC energy (0.05542644 kWh/day), twenty maximize incremental heating displacement (2.10329611 kWh/day) and seasonal savings ($58.96846 above heater-only). These are sampled optima, not global or measured performance. Archive imported via parsed text, removing the parser-added index; L06-R independently reran local source copies matched to GitHub by normalized text fingerprint, reproduced the original local CSV byte-for-byte and matched the GitHub archive numerically. Fresh clone/environment and CI checks remain pending. L06-R numerical reproduction is ACCEPTED; all 36 L06 configurations, 12 L05 optima and nine earlier transient scenarios reproduced. See [validation record](research/validation/L06-R.md). Active next pass L07 is READY. Earlier results and code are preserved.
+L06 grid: 36 cases, 36 archived screening passes; 0 C outdoor, 97.69036 kWh/day wood input, 120 s step. At assumed source resistance 0.06 K/W and four radiators, eight modules maximize archived DC energy (0.05542644 kWh/day), twenty maximize incremental heating displacement (2.10329611 kWh/day) and seasonal savings ($58.96846 above heater-only). These are sampled optima, not global or measured performance. Archive imported via parsed text, removing the parser-added index; L06-R independently reran local source copies matched to GitHub by normalized text fingerprint, reproduced the original local CSV byte-for-byte and matched the GitHub archive numerically. Fresh clone/environment and CI checks remain pending. L06-R numerical reproduction is ACCEPTED; all 36 L06 configurations, 12 L05 optima and nine earlier transient scenarios reproduced. See [validation record](research/validation/L06-R.md). L07 is ACCEPTED for restricted numerical research: 15 equal-fuel cases (14 within research screens), documented in [L07](research/validation/L07.md). Active next pass L08 is READY. Earlier results and code are preserved.
 
 ## Executable pass queue
 
 | Pass | Work and deliverable (paths proposed) | Entry dependency | Acceptance gate | Status |
 |---|---|---|---|---|
 | L06-R | Inspect current code; pin dependencies; run original L05/L06 and transient control; compare archived CSV, add regression tests, configuration manifest and execution log under models/tests/ and research/validation/L06-R.md | Existing main code and archived data | All 36 unique configuration keys; same fuel and weather per comparison; reproduce archived key metrics within 0.2% relative (absolute 1e-6 kWh for near-zero); check energy residual <1e-5 W, drift <0.02 K, Carnot and 60 s refinement <2%; explain differences before accepting | ACCEPTED |
-| L07 | Parameterize hypothetical heat-input schedules with equal integrated daily fuel; compare single and split thermal-input profiles and duration in models/optimize_l07.py | L06-R | Fuel integral equal within 0.1%; combustion efficiency held fixed and uncertainty disclosed; no physical firing prescriptions; compare peak/mean zone temperature, DC, displaced heat and incremental cost with heater-only and L06 | READY |
-| L08 | Sweep effective masonry heat capacity and heat-release conductance independently; characterize charge/discharge response in models/optimize_l08.py | L07 | Energy closure, cycle convergence, step refinement; isolate each parameter effect; no mass/geometry or structural rating inferred from effective capacitance | NOT STARTED |
+| L07 | Parameterize hypothetical heat-input schedules with equal integrated daily fuel; compare single and split thermal-input profiles and duration in models/optimize_l07.py | L06-R | Fuel integral equal within 0.1%; combustion efficiency held fixed and uncertainty disclosed; no physical firing prescriptions; compare peak/mean zone temperature, DC, displaced heat and incremental cost with heater-only and L06 | ACCEPTED |
+| L08 | Sweep effective masonry heat capacity and heat-release conductance independently; characterize charge/discharge response in models/optimize_l08.py | L07 | Energy closure, cycle convergence, step refinement; isolate each parameter effect; no mass/geometry or structural rating inferred from effective capacitance | READY |
 | L09 | Compare fixed loads versus ideal variable-load tracking and converter-loss scenarios in models/optimize_l09.py | L07; E13/E07 | Electrical and thermal coupling retained; integrate delivered DC minus parasitics; report ideal tracking as bound, quantify gain over best fixed load; check zero-gradient and open-circuit limits | NOT STARTED |
 | L10 | Compare abstract interzone heat transfer and radiator capacities, including heater-only control, in models/optimize_l10.py | L08, L09 | Equal daily fuel; separately report radiator transfer, actual backup displacement and overheating degree-hours; no double counting; distinguish geometry from effective conductance | NOT STARTED |
 | L11 | Ingest documented hourly weather and fuel/electric price scenarios; run continuous seasonal simulation and Pareto comparison in models/optimize_l11.py | L10 | Source/timezone/missing-data manifest; preserve thermal state across days; compare held-out conditions and constant-weather baseline; report actual backup energy and annual DC separately | NOT STARTED |
@@ -59,7 +59,7 @@ For each pass: inspect baseline and relevant source evidence; make one scoped ch
 
 ## Handoff
 
-Next pass means execute L07: equal-fuel hypothetical thermal-input scheduling. L06-R numerical baseline gate is accepted; physical validation and independent review remain outstanding. No hardware procurement, construction, live firing or deployment is authorized by this roadmap. Physical release remains blocked pending independent professional approval.
+Next pass means execute L08: effective masonry capacity and heat-release conductance sensitivity. L07 is accepted for restricted numerical research. L06-R numerical baseline gate is accepted; physical validation and independent review remain outstanding. No hardware procurement, construction, live firing or deployment is authorized by this roadmap. Physical release remains blocked pending independent professional approval.
 
 ## Progress log
 
@@ -69,3 +69,4 @@ Next pass means execute L07: equal-fuel hypothetical thermal-input scheduling. L
 | 2026-12-07 | L06 | models/optimize_l06.py; models/results/l06_transient.csv; 36 rows and extrema inspected, parser-added index removed | REVIEW |
 | 2026-12-07 | Roadmap | Sequenced pass register; active gate L06-R; no new simulation execution | READY |
 | 2026-12-07 | L06-R | research/validation/L06-R.md; 36 L06 + 12 L05 + 9 earlier transient rows reproduced; 3 regression tests passed; dependency versions pinned | ACCEPTED (numerical only) |
+| 2026-12-07 | L07 | research/validation/L07.md; 15 equal-energy profiles/configurations, 14 within domain; reference cases reproduced exactly; refinement passed | ACCEPTED (numerical only) |
