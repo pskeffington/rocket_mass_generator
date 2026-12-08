@@ -26,6 +26,8 @@ Scope: electron-to-system energy conversion. DOI strings below are bibliographic
 | TE19 | Biomass MPPT and passive liquid cooling | Deasy et al. (2018), Electricity generation from a biomass cookstove with MPPT power management and passive liquid cooling | 10.1016/j.esd.2018.01.004 | Experimental research | Single-module passive cooling and MPPT; publisher highlights |
 | TE20 | Net-power cooling optimization | Pfeiffelmann, Benim & Joos (2021), Water-Cooled Thermoelectric Generators for Improved Net Output Power: A Review | 10.3390/en14248329 | Review | Active versus passive cooling tradeoffs; abstract |
 
+| TE21 | Fin-tube baseboard emission and pressure loss | Slant/Fin Fine/Line 30, document 30-10-3 | https://www.literature.mestek.com/dms/SlantFin/30-10-3.pdf | Manufacturer technical data | PDF p.4 hot-water ratings, visually verified; low-flow extrapolation unvalidated |
+
 ## Verification passes
 
 - [L02 electronic transport](crosswalk/L02_electronic_transport.md): TE01/TE02 identity corroborated, TE12/TE13 publisher identity checked; nine numbered anchor groups (eight visually verified, one text-only), two abstract anchors, and sign conflict C-L02-01. Original TE01 equations remain inaccessible. Journal-version equation equivalence and correction/retraction checks pending.
@@ -33,6 +35,8 @@ Scope: electron-to-system energy conversion. DOI strings below are bibliographic
 - [L03 electron scattering](crosswalk/L03_electron_scattering.md): five records, including one erratum; seven HTML equation anchors (visual PDF checks pending); normalized relaxation-time derivation and material-input requirements. C-L02-01 remains open.
 
 - [L04 system optimization](crosswalk/L04_system_optimization.md): two new records, three previously unresolved locators resolved (TE08/TE10/TE11), six visually inspected preprint equation groups, one HTML formula and four claim anchors. Derived E13–E15 screening and system optimization framework. Full numerical and safety validation pending; electron/phonon research deferred, not removed.
+
+- [L10-BB emitter review](validation/L10-BB.md): TE10 Formula 2-1 and TE21 rating data; steady numerical comparison; flow-sensitive thermal coupling and transient/DHW validation pending.
 
 ## Next verification gate
 
