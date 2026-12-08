@@ -1,0 +1,24 @@
+{
+  "seed": 20261207,
+  "attempted": 126,
+  "statuses": {
+    "accepted": 126
+  },
+  "partitions": {
+    "train": 81,
+    "validation": 9,
+    "test": 36
+  },
+  "accepted_partitions": {
+    "train": 81,
+    "validation": 9,
+    "test": 36
+  },
+  "controls": 14,
+  "solver_base_revision": "e09fa4955f235b66b1adefcb0216496373a36d1f18012f2c8f15133da9639fe1",
+  "solver_extension_commit": "43cca8fe9b082f82b24ec82f127fc1828711b2419af09b1527bbda09142c7513",
+  "generator_commit": "6a85123c499e06d3272717a08239f412a819cb982bf5cd197b3ac9ee6e324b3f",
+  "dataset_sha256": "055d00399cb82d030f8f9768fc3204886556af3bacaf4c345df3ec1f4992485f",
+  "max_energy_residual_W": 3.7471181713044643e-10,
+  "max_cycle_drift_K": 0.000010322890361180725
+}
