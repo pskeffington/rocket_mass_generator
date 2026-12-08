@@ -1,0 +1,70 @@
+# Research and Development Roadmap
+
+## Objective and scope
+
+Develop a reproducible, literature-backed transient optimization model of an external barrel-top thermoelectric generator on a basement rocket mass heater, coupled to upstairs cast-iron radiators through passive natural circulation. Optimize daily and seasonal delivered DC energy, actual conventional heating displacement, thermal comfort and incremental lifecycle cost at equal fuel input. Preserve the unmodified steel barrel. No construction or residential deployment authorization is implied.
+
+Canonical branch: main. Prior L06 optimizer commit a436ad7330ab1799d291ce8be793545fb53dbb536b4e6409b2ace031fb6a049b. L06 results archive commit f50fe7652bb0240725ba40463a1a59f7da6f70a59220cdb0c38f7afcedea6918.
+
+## Milestone register
+
+| Milestone | Outcome | Accountable role | Dependencies | Status |
+|---|---|---|---|---|
+| M01 / L01–L04 | Source-linked physical equations | Research lead | Primary literature | REVIEW |
+| M02 / L05–L06 | Reproducible steady and daily transient baselines | Numerical modeling lead | M01 working equations | REVIEW |
+| M03 / L07–L10 | Equal-fuel transient optimization and heat distribution | Thermal modeling lead | L06-R acceptance | NOT STARTED |
+| M04 / L11–L12 | Weather-resolved robust seasonal optimization | Modeling lead | M03 | NOT STARTED |
+| M05 / L13–L15 | Material, collector and radiator calibration with independent validation | Experimental research lead | Model interface freeze; safe test authorization | NOT STARTED |
+| M06 / L16 | Research release and independent engineering decision | Project owner | M04, M05, safety review | NOT STARTED |
+
+Roles are responsibilities, not claims of assigned personnel or independent agent execution. Project owner approves scope and release; independent technical reviewers assess numerical evidence and qualified professionals assess solid-fuel, hydronic, electrical, structural and code safety. No invented dates or budgets.
+
+## Baseline and active pass
+
+L06 grid: 36 cases, 36 archived screening passes; 0 C outdoor, 97.69036 kWh/day wood input, 120 s step. At assumed source resistance 0.06 K/W and four radiators, eight modules maximize archived DC energy (0.05542644 kWh/day), twenty maximize incremental heating displacement (2.10329611 kWh/day) and seasonal savings ($58.96846 above heater-only). These are sampled optima, not global or measured performance. Archive imported from the prior conversation's CSV via parsed text, removing the parser-added index; original bytes/hash and independent clean rerun are not verified. Current active pass L06-R is READY, not accepted. Earlier results and code are preserved.
+
+## Executable pass queue
+
+| Pass | Work and deliverable (paths proposed) | Entry dependency | Acceptance gate | Status |
+|---|---|---|---|---|
+| L06-R | Inspect current code; pin dependencies; run original L05/L06 and transient control; compare archived CSV, add regression tests, configuration manifest and execution log under models/tests/ and research/validation/L06-R.md | Existing main code and archived data | All 36 unique configuration keys; same fuel and weather per comparison; reproduce archived key metrics within 0.2% relative (absolute 1e-6 kWh for near-zero); check energy residual <1e-5 W, drift <0.02 K, Carnot and 60 s refinement <2%; explain differences before accepting | READY |
+| L07 | Parameterize hypothetical heat-input schedules with equal integrated daily fuel; compare single and split thermal-input profiles and duration in models/optimize_l07.py | L06-R | Fuel integral equal within 0.1%; combustion efficiency held fixed and uncertainty disclosed; no physical firing prescriptions; compare peak/mean zone temperature, DC, displaced heat and incremental cost with heater-only and L06 | NOT STARTED |
+| L08 | Sweep effective masonry heat capacity and heat-release conductance independently; characterize charge/discharge response in models/optimize_l08.py | L07 | Energy closure, cycle convergence, step refinement; isolate each parameter effect; no mass/geometry or structural rating inferred from effective capacitance | NOT STARTED |
+| L09 | Compare fixed loads versus ideal variable-load tracking and converter-loss scenarios in models/optimize_l09.py | L07; E13/E07 | Electrical and thermal coupling retained; integrate delivered DC minus parasitics; report ideal tracking as bound, quantify gain over best fixed load; check zero-gradient and open-circuit limits | NOT STARTED |
+| L10 | Compare abstract interzone heat transfer and radiator capacities, including heater-only control, in models/optimize_l10.py | L08, L09 | Equal daily fuel; separately report radiator transfer, actual backup displacement and overheating degree-hours; no double counting; distinguish geometry from effective conductance | NOT STARTED |
+| L11 | Ingest documented hourly weather and fuel/electric price scenarios; run continuous seasonal simulation and Pareto comparison in models/optimize_l11.py | L10 | Source/timezone/missing-data manifest; preserve thermal state across days; compare held-out conditions and constant-weather baseline; report actual backup energy and annual DC separately | NOT STARTED |
+| L12 | Global sensitivity and robust Pareto screening of uncertain source resistance, module coefficients, radiator capacity, envelope and costs in models/optimize_l12.py | L11 | Document ranges/provenance, reproducible sampling seed, convergence and rank sensitivity; avoid probabilistic claims from uncalibrated ranges; report scenario regret and nondominated designs within comparable cost assumptions | NOT STARTED |
+| L13 | Collector and module parameter evidence: copper spreading/contact resistance, datasheet temperature-dependent properties, uncertainty and source crosswalk in research/calibration/collector.md | L06-R; can proceed independently of M03 | Measured or authoritative material data with units, operating limits, geometry and provenance; independently reviewed electrically heated bench-test protocol before experiments; no source-resistance target asserted achievable without evidence | NOT STARTED |
+| L14 | Characterize passive radiator heat rejection and hydraulic resistance using documented ratings and a professionally approved non-combustion test plan in research/calibration/radiator.md | L13 or approved independent component plan | Separate measured and assumed coefficients, uncertainty, forward/reverse conduction behavior and flow limits; no hazardous heated-loop experimentation without approved safeguards | NOT STARTED |
+| L15 | Calibrate on component data and validate against separate held-out observations in research/validation/L15.md | L13, L14 | Predeclare errors relative to measurement uncertainty; check heat balance, residual bias, parameter identifiability and domain bounds; report failed predictions without tuning to held-out data | NOT STARTED |
+| L16 | Integrate model documentation, evidence manifest, reproducible release and independent go/no-go review in research/validation/L16.md | L12, L15 | Reproduce tagged revision on clean environment; independent technical review; separately obtain professional safety/code disposition before physical stove integration; release research only if deployment gate unresolved | NOT STARTED |
+
+## Execution rules
+
+For each pass: inspect baseline and relevant source evidence; make one scoped change, retain prior code/results; execute targeted tests and inspect outputs; write a pass report with commands, inputs, version, output hashes, tolerances, exceptions and commit; update status here only after gates pass. Use one active pass by default. On failure, log defect and retain prior accepted evidence; do not weaken tests or overwrite archived output. New output goes to models/results/ with explicit pass identifier. Keep simulation and physical validation separate. Numerical screens (1000 W thermal input and 80 C supply from L05/L06) are modeling bounds, not safety criteria. CI and independent reviews not yet demonstrated.
+
+## Risk and decision register
+
+| ID | Risk / decision | Owner role | Mitigation / gate | State |
+|---|---|---|---|---|
+| R01 | Fixed efficiency and burn partition do not model combustion dynamics | Thermal modeling lead | L07 models only hypothetical heat input; do not infer safe firing schedules | Open |
+| R02 | Collector 0.06 K/W and module properties unmeasured | Experimental research lead | L13 provenance and calibration | Open |
+| R03 | One-way heat transport neglects reverse conduction; ideal backup and fixed envelope coefficients | Modeling lead | L10–L15 sensitivity and calibration | Open |
+| R04 | Passive coolant failure, boiling, expansion, leakage, CO, structural loads and code constraints | Qualified independent safety reviewer (unassigned) | Safety review required before physical integration; no improvised pressurized circuit | Blocking physical deployment |
+| R05 | Cost proxy omits collector, labor, safety hardware and maintenance | Project owner | L11–L12 scenario estimates and incremental cost accounting | Open |
+| R06 | L02 sign discrepancy and TE17 erratum; incomplete source verification | Literature reviewer | Maintain crosswalk and resolve before affected claims | Open |
+| R07 | Existing numerical results archived but not independently rerun in this pass | Numerical modeling lead | L06-R reproducibility gate | Open |
+| D01 | Prioritize transient energy rather than peak wattage | Project owner direction | Preserve electrical, heating, comfort and cost objectives separately | Recorded |
+| D02 | Retain L04 system optimization priority; microscopic phonon research deferred, not deleted | Research lead | Carry forward source review and material uncertainty | Recorded |
+
+## Handoff
+
+Next pass means execute L06-R, not skip directly to L07. Once accepted, select L07. No hardware procurement, construction, live firing or deployment is authorized by this roadmap. Physical release remains blocked pending independent professional approval.
+
+## Progress log
+
+| Date | Pass | Evidence | Status |
+|---|---|---|---|
+| 2026-12-07 | L05 | models/optimize_l05.py and research/crosswalk/L05_computational_optimization.md; prior reported numerical results | REVIEW |
+| 2026-12-07 | L06 | models/optimize_l06.py; models/results/l06_transient.csv; 36 rows and extrema inspected, parser-added index removed | REVIEW |
+| 2026-12-07 | Roadmap | Sequenced pass register; active gate L06-R; no new simulation execution | READY |
