@@ -1,6 +1,6 @@
-# Literature matrix — Pass L01
+# Literature matrix — Pass L02
 
-Scope: electron-to-system energy conversion. DOI strings below are bibliographic candidates, not certified source-level crosswalks. Exact equation/page, version, correction status and independent registry checks remain pending for all rows. No claims of full-text inspection are made. Historical sources are foundational provenance.
+Scope: electron-to-system energy conversion. DOI strings below are bibliographic candidates, not certified source-level crosswalks. Verification is tracked per source and version in the pass crosswalks below. Unlisted sources retain L01 candidate status. Historical sources are foundational provenance.
 
 | ID | Mechanism | Source | DOI / locator | Type | Equation extraction target |
 |---|---|---|---|---|---|
@@ -15,6 +15,13 @@ Scope: electron-to-system energy conversion. DOI strings below are bibliographic
 | TE09 | Natural convection | Churchill & Chu (1975), Correlating equations for laminar and turbulent free convection from a vertical plate | 10.1016/0017-9310(75)90243-4 | Primary correlation | Rayleigh, Prandtl and Nusselt numbers; vertical plate not a radiator bank |
 | TE10 | Radiator emission | Caleffi technical literature, traditional cast-iron radiator output | Pending exact document locator | Engineering reference candidate | Empirical output versus mean water-air temperature; verify original coefficient and units |
 | TE11 | Thermoelectric generator impedance matching | Apertet et al., thermal and electrical impedance matching | Pending exact publication identity | Theory candidate | Finite hot/cold thermal contacts; optimize loaded rather than open-circuit gradient |
+
+| TE12 | Bounded transport distribution | Maassen (2021), Limits of thermoelectric performance with a bounded transport distribution | 10.1103/PhysRevB.104.184301 | Primary theory | Bounded optimization of ZT and power factor; author preprint crosswalk L02 |
+| TE13 | Semiconductor band gap and scattering | Sofo & Mahan (1994), Optimum band gap of a thermoelectric material | 10.1103/PhysRevB.49.4565 | Primary theory | Scattering-dependent optimum gap; abstract only |
+
+## Verification passes
+
+- [L02 electronic transport](crosswalk/L02_electronic_transport.md): TE01/TE02 identity corroborated, TE12/TE13 publisher identity checked; nine numbered anchor groups (eight visually verified, one text-only), two abstract anchors, and sign conflict C-L02-01. Original TE01 equations remain inaccessible. Journal-version equation equivalence and correction/retraction checks pending.
 
 ## Next verification gate
 
