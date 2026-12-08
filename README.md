@@ -6,6 +6,8 @@ Research into a removable barrel-top thermoelectric generator coupled to an upst
 
 - [Research and development roadmap](ROADMAP.md): sequenced milestones, acceptance gates, blockers, and active pass L10 and ML research workstream.
 
+- [Integrated optimization research pipeline](research/optimization_pipeline.md): shared transient physics, synthetic data, surrogate acceptance, seasonal Pareto search, measured calibration and release gates.
+
 ## Research records
 
 - [Literature and equation matrix](research/literature_matrix.md): source identity, physical mechanism, equation lineage and verification status.
