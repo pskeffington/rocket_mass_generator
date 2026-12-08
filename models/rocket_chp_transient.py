@@ -25,10 +25,11 @@ def flow(q):
     return brentq(lambda f:A*f*f+B*f**3-rhs,0.,max(1.,(rhs/B)**(1/3)),xtol=1e-10)
 
 
-def chp(tb,tr,n,rs):
+def chp(tb,tr,n,rs,ratio=None):
+    ratio=RATIO if ratio is None else ratio
     # One-way buoyant heat transport approximation; reverse conduction neglected.
     if n==0 or tb<=tr+1e-8: return (0.,0.,0.,0.,tr,tr)
-    g=ALPHA/(RI*(1+RATIO)); pcoef=n*g*g*RI*RATIO
+    g=0. if np.isinf(ratio) else ALPHA/(RI*(1+ratio)); pcoef=0. if np.isinf(ratio) else n*g*g*RI*ratio
     coeff=9.81*H*BETA*60000/CP
     def state(f):
         q=(A*f*f+B*f**3)/coeff
@@ -50,7 +51,7 @@ def chp(tb,tr,n,rs):
     return q+p,q,p,f,ts,th
 
 
-def simulate(n,rs,outside=0.,dt=120.,warm_days=10,profile=None):
+def simulate(n,rs,outside=0.,dt=120.,warm_days=10,profile=None,controller=None):
     x=np.array([18.,18.,20.,18.,20.]); records=[]; step_count=round(DAY/dt)
     last_start=None; max_res=0.
     for day in range(warm_days+1):
@@ -59,12 +60,15 @@ def simulate(n,rs,outside=0.,dt=120.,warm_days=10,profile=None):
             hour=k*dt/3600; tb,tm,tr,tbroom,tu=x
             fuel=(BURN_W if 6<=hour<6+BURN_H else 0.) if profile is None else profile(hour)
             useful=EFF*fuel
-            qh,qc,p,f,ts,th=chp(tb,tr,n,rs)
+            if controller is None:
+                qh,qc,p,f,ts,th=chp(tb,tr,n,rs)
+                net=p*CONVERTER; ratio=RATIO
+            else:
+                (qh,qc,p,f,ts,th),net,ratio=controller(tb,tr,n,rs)
             # No radiator in baseline. Signed room exchange for thermal inertia.
             rad=RAD*AREA*np.sign(tr-tu)*abs(tr-tu)**1.3 if n else 0.
             qb=GB*(tb-tbroom); qm=GM*(tm-tbroom)
             inter=G_BU*(tbroom-tu); ob=GO_B*(tbroom-outside); ou=GO_U*(tu-outside)
-            net=p*CONVERTER
             rates=np.array([.2*useful-qb-qh,.8*useful-qm,qc-rad,qb+qm-inter-ob+p-net,rad+inter-ou])
             # Ideal conventional backup: add enough energy to keep each room at setpoint.
             backup=np.maximum(0.,(SET-x[3:])*CAP[3:]/dt-rates[3:]); rates[3:]+=backup
@@ -72,7 +76,7 @@ def simulate(n,rs,outside=0.,dt=120.,warm_days=10,profile=None):
             residual=np.dot(CAP,xn-x)/dt-(useful+backup.sum()-ob-ou-net)
             max_res=max(max_res,abs(residual)); x=xn
             if day==warm_days:
-                rows.append(dict(hour=hour,barrel_C=tb,masonry_C=tm,radiator_return_C=tr,basement_C=tbroom,upstairs_C=tu,supply_C=ts,hot_face_C=th,flow_L_min=f,radiator_W=rad,net_W=net,fuel_W=fuel,backup_basement_W=backup[0],backup_upstairs_W=backup[1],envelope_loss_W=ob+ou,heat_in_TEG_W=qh))
+                rows.append(dict(hour=hour,barrel_C=tb,masonry_C=tm,radiator_return_C=tr,basement_C=tbroom,upstairs_C=tu,supply_C=ts,hot_face_C=th,flow_L_min=f,radiator_W=rad,net_W=net,fuel_W=fuel,backup_basement_W=backup[0],backup_upstairs_W=backup[1],envelope_loss_W=ob+ou,heat_in_TEG_W=qh,gross_W=p,load_ratio=ratio))
         if day==warm_days: records=rows; last_start=start
     drift=float(np.max(abs(x-last_start))); assert max_res<1e-5; assert drift<.02
     def integral(key): return sum(r[key] for r in records)*dt/3.6e6
