@@ -1,0 +1,29 @@
+# L10-DHW — Domestic water heat-recovery optimization
+
+Status: numerical screening executed and documented; component and hydraulic validation pending. Baseline L09 commit 1a69d7eeacbce85358c12dc27038b6a8615bcdd6133bc988853e7b5b7e3f45bc. User-directed extension. The original L10 residential heat distribution gate remains READY, not completed.
+
+## Model and assumptions
+
+Use the L09 constant-property coupled TEG solver with fixed equivalent load ratio 1.2, 90% conversion without auxiliaries, assumed collector resistance 0.06 K/W, four radiators (13 m2 rated surface), 0 C outside, 97.69035672773708 kWh/day fuel, 75% recovery, 20/80 barrel/masonry partition. Three configurations: eight-module reference, twenty-module reference, and twenty-module extended-storage split input. Water draw is synthetic: 40 US gallons/day, 1 US gallon/min during three demand events, 10 C inlet. Domestic water never mixes with coolant in the conceptual model. Existing coolant effective capacitance 0.09 kWh/K. Sweep extra nonpotable effective capacitance 0, 0.1, 0.2 kWh/K and effective exchanger UA 50, 150, 400 W/K; include no-exchanger/no-buffer baseline for each design (30 cases). Buffer jacket conductance 10*extra capacitance numerically in W/K, assumed; signed heat exchange with basement. No additional pump draw, pressure drop, finite coolant-side flow constraint, plumbing geometry, mixing valve, tank stratification or drinking-water storage simulated. Lumped isothermal buffer and coolant node are idealizations; results are not hardware specifications.
+
+For domestic water heat-capacity rate Cdot=m_dot*c_p, heat exchanger effectiveness in the ideal mixed-reservoir limit is epsilon=1-exp(-UA/Cdot), and Q_DHW=epsilon*Cdot*max(0,min(T_coolant,49 C)-10 C) during draw, otherwise zero. The conservative source-temperature cap is a model-domain convention, not a scald prevention method or safety rating. Radiator emission remains signed, allowing heat absorbed from the upstairs space. Buffer jacket exchange may recover heat from basement air, as observed in the best case. All domestic heat is therefore not necessarily direct TEG waste heat; use matched baseline backup-energy differences.
+
+Energy balance: C_w*dT_w/dt=Q_c-Q_rad-Q_DHW-Q_jacket, with Q_jacket entering basement energy balance. Integrate net electrical energy, DHW and room heating separately. Incremental seasonal value relative to same-design radiator-only case = 180*[0.352*(Q_DHW/COP + delta_E_DC) - c_h*delta_Q_backup], daily kWh; c_h=5.11/(138500*0.85/3412.141633) USD/kWh useful oil heat. No fuel-price refresh, capital, maintenance or lifecycle analysis. Fixed temperature day repeated 180 times is not an annual forecast. COP=1 and 3 are resistance and illustrative heat-pump scenarios.
+
+## Numerical results
+
+| Heating reference configuration | DHW kWh/day | Radiator kWh/day | DC Wh/day | Extra backup kWh/day | Mean draw outlet C | Incremental seasonal value COP1 / COP3 USD |
+|---|---:|---:|---:|---:|---:|---:|
+| Radiator-only | 0 | 4.7686 | 46.3257 | 0 | 10 | 0 / 0 |
+| Pass-through, UA400 | 1.6364 | 3.2498 | 46.9920 | 1.5845 | 19.2942 | 61.4806 / -7.6401 |
+| Buffer 0.2 kWh/K, UA400 | 1.8987 | 3.1516 | 48.5137 | 1.7748 | 20.7844 | 73.1290 / -7.0740 |
+
+Maximum resistance-water-heating value at upper tested buffer and UA boundaries; no global optimum demonstrated. Buffer adds only $11.65 per 180-day season over unbuffered UA400 in this case, before costs. Break-even DHW COP about 2.55 for best resistance case, holding oil heating and electrical price assumptions. Across full grid, best COP3 case yields only $0.22/season (8 modules, 0.2 buffer, UA50), effectively negligible before costs; no-exchanger baseline remains a valid alternative. Maximum DC occurs in eight-module buffered UA400 case, 57.9509 Wh/day versus 55.8376 radiator-only. Highest DHW recovery is about 27.6% of the hypothetical demand to raise 40 US gallons from 10 to 49 C. A conventional downstream water heater remains necessary.
+
+## Execution and gates
+
+Local run: cd models && OPENBLAS_NUM_THREADS=1 python optimize_dhw.py (assertions enabled). Python numerical environment inherited from L09, NumPy 2.3.5 / SciPy 1.17.0; isolated local directory, not fresh Git checkout. 30/30 satisfy prior 1000 W extraction and 80 C supply numerical screens, not physical safety limits. Equal fuel and draw, finite states, DHW energy demand bound and outlet temperature bounds, inherited chp Carnot and energy assertions passed. Maximum balance residual 3.8062353269197047e-10 W; max cycle drift 6.036615116045141e-5 K. Nine 120-to-60-second refinement checks passed 2% threshold (maximum DHW 1.2410%, DC 0.3503%, radiator 0.8715%, backup 0.0327%). Three no-DHW baseline values match L09 reference values to displayed precision; full historical regression suite not rerun. Local source SHA256 3253eaa7d158f39d0c099a677d31a66331389d583166bb2048a7389d47ace5a4, local generated CSV SHA256 305682388661912ea2589a053905e499a8b9dc05d310011cf48bda18c8a05c48. GitHub CSV imported via parsed text; no byte-identical claim. Source committed from executed local text; fresh repository rerun and CI pending.
+
+## Next steps and safety gate
+
+Keep L10 residential heat distribution as next ready primary pass and include DHW as optional competing sink. Before recommending physical equipment, calibrate hydraulic feasibility, finite-flow exchanger UA and storage losses; test varying draw timing, seasonal inlet temperatures and actual marginal energy tariffs, perform cost comparison and include potable-water and scalding protections, expansion/pressure relief, loss-of-flow and stagnation hazards. Independent qualified solid-fuel/hydronic/plumbing review is mandatory before integration; no direct potable connection to stove coolant or improvised heated pressure vessel. Do not infer safety from numerical acceptance.
