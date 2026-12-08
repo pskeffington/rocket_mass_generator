@@ -50,14 +50,14 @@ def chp(tb,tr,n,rs):
     return q+p,q,p,f,ts,th
 
 
-def simulate(n,rs,outside=0.,dt=120.,warm_days=10):
+def simulate(n,rs,outside=0.,dt=120.,warm_days=10,profile=None):
     x=np.array([18.,18.,20.,18.,20.]); records=[]; step_count=round(DAY/dt)
     last_start=None; max_res=0.
     for day in range(warm_days+1):
         start=x.copy(); rows=[]
         for k in range(step_count):
             hour=k*dt/3600; tb,tm,tr,tbroom,tu=x
-            fuel=BURN_W if 6<=hour<6+BURN_H else 0.
+            fuel=(BURN_W if 6<=hour<6+BURN_H else 0.) if profile is None else profile(hour)
             useful=EFF*fuel
             qh,qc,p,f,ts,th=chp(tb,tr,n,rs)
             # No radiator in baseline. Signed room exchange for thermal inertia.
@@ -76,7 +76,7 @@ def simulate(n,rs,outside=0.,dt=120.,warm_days=10):
         if day==warm_days: records=rows; last_start=start
     drift=float(np.max(abs(x-last_start))); assert max_res<1e-5; assert drift<.02
     def integral(key): return sum(r[key] for r in records)*dt/3.6e6
-    metrics=dict(modules=n,source_R=rs,outside_C=outside,step_s=dt,fuel_kWh=integral('fuel_W'),rad_kWh=integral('radiator_W'),dc_kWh=integral('net_W'),backup_kWh=integral('backup_basement_W')+integral('backup_upstairs_W'),backup_upstairs_kWh=integral('backup_upstairs_W'),loss_kWh=integral('envelope_loss_W'),postfire_dc_kWh=sum(r['net_W']*dt/3.6e6 for r in records if not 6<=r['hour']<12),peak_dc_W=max(r['net_W'] for r in records),peak_rad_W=max(r['radiator_W'] for r in records),peak_supply_C=max(r['supply_C'] for r in records),peak_barrel_C=max(r['barrel_C'] for r in records),peak_masonry_C=max(r['masonry_C'] for r in records),peak_basement_C=max(r['basement_C'] for r in records),peak_upstairs_C=max(r['upstairs_C'] for r in records),peak_flow=max(r['flow_L_min'] for r in records),cycle_drift_K=drift,energy_residual_W=max_res)
+    metrics=dict(modules=n,source_R=rs,outside_C=outside,step_s=dt,fuel_kWh=integral('fuel_W'),rad_kWh=integral('radiator_W'),dc_kWh=integral('net_W'),backup_kWh=integral('backup_basement_W')+integral('backup_upstairs_W'),backup_upstairs_kWh=integral('backup_upstairs_W'),loss_kWh=integral('envelope_loss_W'),postfire_dc_kWh=sum(r['net_W']*dt/3.6e6 for r in records if r['fuel_W']==0.),peak_dc_W=max(r['net_W'] for r in records),peak_rad_W=max(r['radiator_W'] for r in records),peak_supply_C=max(r['supply_C'] for r in records),peak_barrel_C=max(r['barrel_C'] for r in records),peak_masonry_C=max(r['masonry_C'] for r in records),peak_basement_C=max(r['basement_C'] for r in records),peak_upstairs_C=max(r['upstairs_C'] for r in records),peak_flow=max(r['flow_L_min'] for r in records),cycle_drift_K=drift,energy_residual_W=max_res)
     return metrics,records
 
 if __name__=='__main__':
