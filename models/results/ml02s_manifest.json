@@ -1,0 +1,85 @@
+{
+  "seed": 20261208,
+  "solver_revision": "308449d699d2d8c0b0cc372a63094da46dcb43bea72891cce8842811fc11c478",
+  "generator_commit": "0dce47eab39e268f1a97ba74120485a8263a01a6fbdb9dadb4d5c52ddb0f3a3a",
+  "attempted": 258,
+  "statuses": {
+    "accepted": 258
+  },
+  "partitions": {
+    "train": 144,
+    "validation": 39,
+    "test_joint": 39,
+    "test_design": 18,
+    "test_scenario": 18
+  },
+  "pairs": {
+    "train": 36,
+    "validation": 9,
+    "test_joint": 9,
+    "test_design": 6,
+    "test_scenario": 6
+  },
+  "controls": 66,
+  "core_rows": 198,
+  "optional_rows": 60,
+  "dataset_sha256": "ab95f41f9b48a2ff5ca330add3288a6602ff4c80bffe9a5d4b4260d569f9cc8e",
+  "split_sha256": "4c061b3beb1cbbdeffcd671cbc5e328ba758e9c0ce21cb818d6603fcac26a720",
+  "local_generated_manifest_sha256": "21e39e1820faed272cca92828d0009305a6679683468873d8b00eb21e91ce982",
+  "rejected_sha256": "0fe1c25174da1d5a1bac6ba1ca2be1595e90ce862a2a5fe7880ba841569a7950",
+  "max_energy_residual_W": 3.6970959627069533e-10,
+  "max_cycle_drift_K": 0.000018977457543201126,
+  "refinement": [
+    {
+      "run_id": "d0-s0-ci",
+      "relative_error": {
+        "dc_Wh": 0.001521651665520989,
+        "rad_kWh": 0.00006574194614616145,
+        "backup_kWh": 6.06178340680309e-7,
+        "dhw_kWh": 0
+      },
+      "passed": true
+    },
+    {
+      "run_id": "d0-s0-bb_reservoir_100_0.2",
+      "relative_error": {
+        "dc_Wh": 0.0015530006018750538,
+        "rad_kWh": 0.0007043572659280787,
+        "backup_kWh": 0.00004742457846287577,
+        "dhw_kWh": 0.002645238971908789
+      },
+      "passed": true
+    },
+    {
+      "run_id": "d1-s1-bb",
+      "relative_error": {
+        "dc_Wh": 0.003248744201923244,
+        "rad_kWh": 0.00011847242642329994,
+        "backup_kWh": 0.0000015032885296649042,
+        "dhw_kWh": 0
+      },
+      "passed": true
+    },
+    {
+      "run_id": "d2-s2-ci_finite_400_0.2",
+      "relative_error": {
+        "dc_Wh": 0.001609739417610987,
+        "rad_kWh": 0.00004501896098536133,
+        "backup_kWh": 1.8088286993809129e-7,
+        "dhw_kWh": 0.00017728160730405557
+      },
+      "passed": true
+    },
+    {
+      "run_id": "L10-CORE-R-balanced",
+      "relative_error": {
+        "dc_Wh": 0.0033702797902932834,
+        "rad_kWh": 0.0001540602308132499,
+        "backup_kWh": 0.0000013240085207576307
+      },
+      "passed": true
+    }
+  ],
+  "source_sha256": "9ede54381b9c4431e4ff1fd9f50ab230361e6c3fdee95f2ebe70cb4b5dd81ed0",
+  "split_rule": "Frozen by generator before simulation, train 0–5 x 0–5; validation 6–8 x 6–8; joint 9–11 x 9–11; design 9–11 x 0–1; scenario 0–1 x 9–11. Optional pairs 0:0,1:1,2:2,6:6,9:9. Full CSV and split generated, not stored in git."
+}
