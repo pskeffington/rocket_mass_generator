@@ -73,6 +73,7 @@ For each pass: inspect baseline and relevant source evidence; make one scoped ch
 | R06 | L02 sign discrepancy and TE17 erratum; incomplete source verification | Literature reviewer | Maintain crosswalk and resolve before affected claims | Open |
 | R07 | Numerical results reproduced in isolated local directory; clean clone/environment and CI pending | Numerical modeling lead | L06-R accepted for numerical baseline; fresh environment and CI remain release checks | Mitigated |
 | R08 | Combustion-side ash fouling and maintenance downtime omitted; see [RMH01](research/crosswalk/RMH01_maintenance_field_report.md) | Modeling and experimental leads | L12 sensitivity and lifecycle costs; L13–L15 inspection access, independently sourced parameters and qualified review; no anecdotal training labels | Open |
+| R09 | Practitioner design and hydronic leads do not establish efficiency, emissions or hydraulic performance; [RMH02](research/crosswalk/RMH02_design_taxonomy.md) | Literature and experimental leads | L13/L14 investigate primary Walker hydronic documentation and measured evidence; L12 justified sensitivity only | Open |
 | D01 | Prioritize transient energy rather than peak wattage | Project owner direction | Preserve electrical, heating, comfort and cost objectives separately | Recorded |
 | D02 | Retain L04 system optimization priority; microscopic phonon research deferred, not deleted | Research lead | Carry forward source review and material uncertainty | Recorded |
 
@@ -97,3 +98,4 @@ Next pass means execute ML02: grouped pilot transient dataset generation using t
 | 2026-12-07 | Optimization pipeline | research/optimization_pipeline.md; architecture controls, data contract, model promotion and full-solver verification gates defined; no new execution | READY (L10) |
 | 2026-12-07 | L10 | research/validation/L10.md; 57 unique cases, 3 legacy regressions, 5 time-step refinements passed; finite-flow DHW discrepancy documented | ACCEPTED (numerical only) |
 | 2026-12-07 | RMH01 | research/crosswalk/RMH01_maintenance_field_report.md; practitioner source reviewed, maintenance risk recorded; no new execution | REVIEW |
+| 2026-12-07 | RMH02 | research/crosswalk/RMH02_design_taxonomy.md; source taxonomy, EPA emissions qualification and hydronic lead recorded; no new execution | REVIEW |
