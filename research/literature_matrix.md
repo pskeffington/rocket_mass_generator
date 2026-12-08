@@ -1,4 +1,4 @@
-# Literature matrix — Pass L02
+# Literature matrix — Pass L03
 
 Scope: electron-to-system energy conversion. DOI strings below are bibliographic candidates, not certified source-level crosswalks. Verification is tracked per source and version in the pass crosswalks below. Unlisted sources retain L01 candidate status. Historical sources are foundational provenance.
 
@@ -15,13 +15,20 @@ Scope: electron-to-system energy conversion. DOI strings below are bibliographic
 | TE09 | Natural convection | Churchill & Chu (1975), Correlating equations for laminar and turbulent free convection from a vertical plate | 10.1016/0017-9310(75)90243-4 | Primary correlation | Rayleigh, Prandtl and Nusselt numbers; vertical plate not a radiator bank |
 | TE10 | Radiator emission | Caleffi technical literature, traditional cast-iron radiator output | Pending exact document locator | Engineering reference candidate | Empirical output versus mean water-air temperature; verify original coefficient and units |
 | TE11 | Thermoelectric generator impedance matching | Apertet et al., thermal and electrical impedance matching | Pending exact publication identity | Theory candidate | Finite hot/cold thermal contacts; optimize loaded rather than open-circuit gradient |
-
 | TE12 | Bounded transport distribution | Maassen (2021), Limits of thermoelectric performance with a bounded transport distribution | 10.1103/PhysRevB.104.184301 | Primary theory | Bounded optimization of ZT and power factor; author preprint crosswalk L02 |
 | TE13 | Semiconductor band gap and scattering | Sofo & Mahan (1994), Optimum band gap of a thermoelectric material | 10.1103/PhysRevB.49.4565 | Primary theory | Scattering-dependent optimum gap; abstract only |
+
+| TE14 | Anisotropic carrier scattering | Ganose et al. (2021), Efficient calculation of carrier scattering rates from first principles | 10.1038/s41467-021-22440-5 | Primary computational research | Golden rule and four scattering mechanisms; HTML anchors L03 |
+| TE15 | Acoustic deformation potential | Bardeen & Shockley (1950), Deformation Potentials and Mobilities in Non-Polar Crystals | 10.1103/PhysRev.80.72 | Primary theory | Historical mobility model; abstract only |
+| TE16 | Electron–phonon interaction | Giustino (2017), Electron-phonon interactions from first principles | 10.1103/RevModPhys.89.015003 | Review | First-principles framework; linked erratum TE17 |
+| TE17 | Correction to TE16 | Giustino (2019), Erratum: Electron-phonon interactions from first principles | 10.1103/RevModPhys.91.019901 | Erratum | Correction contents pending |
+| TE18 | Limits of Matthiessen rule | Dugdale & Basinski (1967), Mathiessen's Rule and Anisotropic Relaxation Times | 10.1103/PhysRev.157.552 | Experimental research | Nonadditive bulk resistivity; abstract only |
 
 ## Verification passes
 
 - [L02 electronic transport](crosswalk/L02_electronic_transport.md): TE01/TE02 identity corroborated, TE12/TE13 publisher identity checked; nine numbered anchor groups (eight visually verified, one text-only), two abstract anchors, and sign conflict C-L02-01. Original TE01 equations remain inaccessible. Journal-version equation equivalence and correction/retraction checks pending.
+
+- [L03 electron scattering](crosswalk/L03_electron_scattering.md): five records, including one erratum; seven HTML equation anchors (visual PDF checks pending); normalized relaxation-time derivation and material-input requirements. C-L02-01 remains open.
 
 ## Next verification gate
 
