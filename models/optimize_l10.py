@@ -32,6 +32,7 @@ class Config:
     draw_gpm: float = 1.
     film_fraction: float = .5
     legacy: bool = False
+    hx_mode: str = "finite"
 
 
 def collector(tb, tw, c):
@@ -57,7 +58,10 @@ def collector(tb, tw, c):
 
 def water_heat(tw, f, draw_kg_s, c):
     a=f*t.RHO*t.CP/60000; b=draw_kg_s*t.CP
-    if not c.ua or min(a,b)<=0 or tw<=c.inlet: return 0.
+    if not c.ua or b<=0 or tw<=c.inlet: return 0.
+    if c.hx_mode == "reservoir":
+        return min(-np.expm1(-c.ua/b)*b*(tw-c.inlet),b*max(0.,49-c.inlet))
+    if a<=0: return 0.
     small,large=min(a,b),max(a,b); cr=small/large; ntu=c.ua/small
     if abs(1-cr)<1e-8: eps=ntu/(1+ntu)
     else:
