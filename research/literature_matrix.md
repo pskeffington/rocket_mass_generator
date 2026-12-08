@@ -28,6 +28,12 @@ Scope: electron-to-system energy conversion. DOI strings below are bibliographic
 
 | TE21 | Fin-tube baseboard emission and pressure loss | Slant/Fin Fine/Line 30, document 30-10-3 | https://www.literature.mestek.com/dms/SlantFin/30-10-3.pdf | Manufacturer technical data | PDF p.4 hot-water ratings, visually verified; low-flow extrapolation unvalidated |
 
+## Practitioner field evidence (not scholarly validation)
+
+| ID | Topic | Source | Evidence class | Research use |
+|---|---|---|---|---|
+| RMH01 | Ash fouling, maintenance access and fuel-use observations | Huang (2019), [Being a Chimney Sweep with a Rocket Mass Heater](https://theartisthomestead.com/being-a-chimney-sweep-with-a-rocket-mass-heater/) | Self-reported household experience | [Field crosswalk](crosswalk/RMH01_maintenance_field_report.md); qualitative hypotheses only |
+
 ## Verification passes
 
 - [L02 electronic transport](crosswalk/L02_electronic_transport.md): TE01/TE02 identity corroborated, TE12/TE13 publisher identity checked; nine numbered anchor groups (eight visually verified, one text-only), two abstract anchors, and sign conflict C-L02-01. Original TE01 equations remain inaccessible. Journal-version equation equivalence and correction/retraction checks pending.
