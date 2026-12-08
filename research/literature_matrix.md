@@ -1,0 +1,21 @@
+# Literature matrix — Pass L01
+
+Scope: electron-to-system energy conversion. DOI strings below are bibliographic candidates, not certified source-level crosswalks. Exact equation/page, version, correction status and independent registry checks remain pending for all rows. No claims of full-text inspection are made. Historical sources are foundational provenance.
+
+| ID | Mechanism | Source | DOI / locator | Type | Equation extraction target |
+|---|---|---|---|---|---|
+| TE01 | Electronic transport distribution and optimal thermoelectric transport | Mahan & Sofo (1996), The best thermoelectric | 10.1073/pnas.93.15.7436 | Primary theoretical paper | Transport integrals, energy distribution, optimization of figure of merit |
+| TE02 | Semiclassical electronic band transport | Madsen, Carrete & Verstraete (2018), BoltzTraP2, a program for interpolating band structures and calculating semi-classical transport coefficients | 10.1016/j.cpc.2018.05.010 | Computational methods | Band velocities, relaxation time, transport moments |
+| TE03 | Phonon heat transport | Callaway (1959), Model for Lattice Thermal Conductivity at Low Temperatures | 10.1103/PhysRev.113.1046 | Primary theoretical paper | Phonon scattering and lattice conductivity; low-temperature scope |
+| TE04 | Thermoelectric material figure of merit | Snyder & Toberer (2008), Complex thermoelectric materials | 10.1038/nmat2090 | Review | Seebeck coefficient, conductivity, lattice/electronic thermal conductivity, ZT |
+| TE05 | Thermoelectric compatibility | Snyder & Ursell (2003), Thermoelectric Efficiency and Compatibility | 10.1103/PhysRevLett.91.148301 | Primary theory | Relative current density and compatibility factor |
+| TE06 | Reciprocal transport | Onsager (1931), Reciprocal Relations in Irreversible Processes. I. | 10.1103/PhysRev.37.405 | Primary theory | Linear irreversible thermodynamics and reciprocal coefficients |
+| TE07 | Wood-stove generation benchmark | Ru et al. (2022), Materials 15(7), 2382 | 10.3390/ma15072382 | Experimental research | Compare measured module count, heat flux, temperatures and net electrical output; do not extrapolate to external barrel |
+| TE08 | Passive thermosiphon cooling | Deasy et al. (2017), thermosiphon thermoelectric cooling study | Pending exact DOI verification | Candidate experimental source | Natural circulation, parasitic load and coolant heat removal |
+| TE09 | Natural convection | Churchill & Chu (1975), Correlating equations for laminar and turbulent free convection from a vertical plate | 10.1016/0017-9310(75)90243-4 | Primary correlation | Rayleigh, Prandtl and Nusselt numbers; vertical plate not a radiator bank |
+| TE10 | Radiator emission | Caleffi technical literature, traditional cast-iron radiator output | Pending exact document locator | Engineering reference candidate | Empirical output versus mean water-air temperature; verify original coefficient and units |
+| TE11 | Thermoelectric generator impedance matching | Apertet et al., thermal and electrical impedance matching | Pending exact publication identity | Theory candidate | Finite hot/cold thermal contacts; optimize loaded rather than open-circuit gradient |
+
+## Next verification gate
+
+Inspect primary full text, record original equation identifiers and printed/PDF pages, normalize sign conventions and SI units, and establish explicit lineage only when supported. Separate candidate sources from verified equation anchors. No copyrighted PDFs are committed.
