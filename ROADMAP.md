@@ -41,6 +41,18 @@ L06 grid: 36 cases, 36 archived screening passes; 0 C outdoor, 97.69036 kWh/day 
 | L15 | Calibrate on component data and validate against separate held-out observations in research/validation/L15.md | L13, L14 | Predeclare errors relative to measurement uncertainty; check heat balance, residual bias, parameter identifiability and domain bounds; report failed predictions without tuning to held-out data | NOT STARTED |
 | L16 | Integrate model documentation, evidence manifest, reproducible release and independent go/no-go review in research/validation/L16.md | L12, L15 | Reproduce tagged revision on clean environment; independent technical review; separately obtain professional safety/code disposition before physical stove integration; release research only if deployment gate unresolved | NOT STARTED |
 
+## Machine-learning research workstream
+
+| Pass | Deliverable | Dependency | Gate | Status |
+|---|---|---|---|---|
+| ML01 | models/heating_ml.py; four-variant steady synthetic benchmark and [validation record](research/validation/ML01.md) | L10-BB, L10-DHW | Grouped holdout, solver balance and Carnot checks, target-specific errors; no field claim | REVIEW (benchmark executed) |
+| ML02 | Flow-sensitive transient simulation dataset with weather, storage, water draw and matched controls | L10 / ML01 | Baseline regression or documented model discrepancy; energy closure, convergence and provenance | READY with L10 |
+| ML03 | Compare constrained, polynomial and boosted surrogates | ML02 | Separate group train/validation/test; predeclared target-specific accuracy, physical consistency, out-of-domain checks and speed benchmark | NOT STARTED |
+| ML04 | Seasonal multiobjective optimization and verified Pareto candidates; conventional heating counterfactuals | ML03, L11–L12 | Full-physics recheck of selected candidates, ranking/regret and uncertainty | NOT STARTED |
+| ML05 | Independent physical calibration and held-out measurements | ML04, L13–L15 | Calibrated uncertainty and independent engineering review; no deployment absent safety approval | NOT STARTED |
+
+ML01 is a separate preliminary surrogate workstream. L10 remains the primary next pass; integrate ML02 with it rather than bypassing unresolved low-flow transient physics. Do not use synthetic labels to claim field accuracy or safe operation.
+
 ## Execution rules
 
 For each pass: inspect baseline and relevant source evidence; make one scoped change, retain prior code/results; execute targeted tests and inspect outputs; write a pass report with commands, inputs, version, output hashes, tolerances, exceptions and commit; update status here only after gates pass. Use one active pass by default. On failure, log defect and retain prior accepted evidence; do not weaken tests or overwrite archived output. New output goes to models/results/ with explicit pass identifier. Keep simulation and physical validation separate. Numerical screens (1000 W thermal input and 80 C supply from L05/L06) are modeling bounds, not safety criteria. CI and independent reviews not yet demonstrated.
@@ -76,3 +88,4 @@ Next pass means execute L10: residential heat distribution. L09 is accepted for 
 | 2026-12-07 | L09 | research/validation/L09.md; 36 cases, 12 time-step refinements, three reference regressions and limiting cases passed | ACCEPTED (numerical only) |
 | 2026-12-07 | L10-DHW | research/validation/L10-DHW.md; 30 cases and nine refinement comparisons passed; component and hydraulic validation pending | ACCEPTED (numerical screening only) |
 | 2026-12-07 | L10-BB | research/validation/L10-BB.md; 14 steady cases, seven within research screens; hydraulic decoupling limitation identified | REVIEW |
+| 2026-12-07 | ML01 | research/validation/ML01.md; 2048 synthetic cases; 1536 training/512 held-out rows; two trained benchmark families | REVIEW |
