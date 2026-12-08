@@ -6,6 +6,10 @@ Develop a reproducible, literature-backed transient optimization model of an ext
 
 Canonical branch: main. Prior L06 optimizer commit a436ad7330ab1799d291ce8be793545fb53dbb536b4e6409b2ace031fb6a049b. L06 results archive commit f50fe7652bb0240725ba40463a1a59f7da6f70a59220cdb0c38f7afcedea6918.
 
+## Integrated optimization pipeline
+
+[Optimization research pipeline](research/optimization_pipeline.md) defines the shared physics/data contract, matched architecture controls, objective vector, ML validation and full-solver candidate verification. This ROADMAP remains the sole pass-status authority.
+
 ## Milestone register
 
 | Milestone | Outcome | Accountable role | Dependencies | Status |
@@ -39,14 +43,14 @@ L06 grid: 36 cases, 36 archived screening passes; 0 C outdoor, 97.69036 kWh/day 
 | L13 | Collector and module parameter evidence: copper spreading/contact resistance, datasheet temperature-dependent properties, uncertainty and source crosswalk in research/calibration/collector.md | L06-R; can proceed independently of M03 | Measured or authoritative material data with units, operating limits, geometry and provenance; independently reviewed electrically heated bench-test protocol before experiments; no source-resistance target asserted achievable without evidence | NOT STARTED |
 | L14 | Characterize passive radiator heat rejection and hydraulic resistance using documented ratings and a professionally approved non-combustion test plan in research/calibration/radiator.md | L13 or approved independent component plan | Separate measured and assumed coefficients, uncertainty, forward/reverse conduction behavior and flow limits; no hazardous heated-loop experimentation without approved safeguards | NOT STARTED |
 | L15 | Calibrate on component data and validate against separate held-out observations in research/validation/L15.md | L13, L14 | Predeclare errors relative to measurement uncertainty; check heat balance, residual bias, parameter identifiability and domain bounds; report failed predictions without tuning to held-out data | NOT STARTED |
-| L16 | Integrate model documentation, evidence manifest, reproducible release and independent go/no-go review in research/validation/L16.md | L12, L15 | Reproduce tagged revision on clean environment; independent technical review; separately obtain professional safety/code disposition before physical stove integration; release research only if deployment gate unresolved | NOT STARTED |
+| L16 | Integrate model documentation, evidence manifest, reproducible release and independent go/no-go review in research/validation/L16.md | L12, L15, ML04, ML05 | Reproduce tagged revision on clean environment; independent technical review; separately obtain professional safety/code disposition before physical stove integration; release research only if deployment gate unresolved | NOT STARTED |
 
 ## Machine-learning research workstream
 
 | Pass | Deliverable | Dependency | Gate | Status |
 |---|---|---|---|---|
 | ML01 | models/heating_ml.py; four-variant steady synthetic benchmark and [validation record](research/validation/ML01.md) | L10-BB, L10-DHW | Grouped holdout, solver balance and Carnot checks, target-specific errors; no field claim | REVIEW (benchmark executed) |
-| ML02 | Flow-sensitive transient simulation dataset with weather, storage, water draw and matched controls | L10 / ML01 | Baseline regression or documented model discrepancy; energy closure, convergence and provenance | READY with L10 |
+| ML02 | Flow-sensitive transient simulation dataset with weather, storage, water draw and matched controls | Accepted L10 physics gate / ML01 | Baseline regression or documented model discrepancy; energy closure, convergence and provenance | READY after L10 physics gate |
 | ML03 | Compare constrained, polynomial and boosted surrogates | ML02 | Separate group train/validation/test; predeclared target-specific accuracy, physical consistency, out-of-domain checks and speed benchmark | NOT STARTED |
 | ML04 | Seasonal multiobjective optimization and verified Pareto candidates; conventional heating counterfactuals | ML03, L11–L12 | Full-physics recheck of selected candidates, ranking/regret and uncertainty | NOT STARTED |
 | ML05 | Independent physical calibration and held-out measurements | ML04, L13–L15 | Calibrated uncertainty and independent engineering review; no deployment absent safety approval | NOT STARTED |
@@ -73,7 +77,7 @@ For each pass: inspect baseline and relevant source evidence; make one scoped ch
 
 ## Handoff
 
-Next pass means execute L10: residential heat distribution. L09 is accepted for restricted numerical research. L08 is accepted for restricted numerical research. L07 is accepted for restricted numerical research. L06-R numerical baseline gate is accepted; physical validation and independent review remain outstanding. No hardware procurement, construction, live firing or deployment is authorized by this roadmap. Physical release remains blocked pending independent professional approval.
+Next pass means execute L10: unified flow-sensitive residential heat distribution physics, then ML02 grouped transient dataset generation using the same solver. Follow the integrated pipeline; do not duplicate implementations. L09 is accepted for restricted numerical research. L08 is accepted for restricted numerical research. L07 is accepted for restricted numerical research. L06-R numerical baseline gate is accepted; physical validation and independent review remain outstanding. No hardware procurement, construction, live firing or deployment is authorized by this roadmap. Physical release remains blocked pending independent professional approval.
 
 ## Progress log
 
@@ -89,3 +93,4 @@ Next pass means execute L10: residential heat distribution. L09 is accepted for 
 | 2026-12-07 | L10-DHW | research/validation/L10-DHW.md; 30 cases and nine refinement comparisons passed; component and hydraulic validation pending | ACCEPTED (numerical screening only) |
 | 2026-12-07 | L10-BB | research/validation/L10-BB.md; 14 steady cases, seven within research screens; hydraulic decoupling limitation identified | REVIEW |
 | 2026-12-07 | ML01 | research/validation/ML01.md; 2048 synthetic cases; 1536 training/512 held-out rows; two trained benchmark families | REVIEW |
+| 2026-12-07 | Optimization pipeline | research/optimization_pipeline.md; architecture controls, data contract, model promotion and full-solver verification gates defined; no new execution | READY (L10) |
